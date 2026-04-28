@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Ads + HighLevel Setup Guide</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #eeecea;
+    color: #2c2c2a;
+    min-height: 100vh;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .logo-wrap img {
+    height: 52px;
+    width: auto;
+    display: block;
+  }
+
+  .header {
+    margin-bottom: 2rem;
+  }
+
+  .header h1 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #1a1a18;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+
+  .header p {
+    font-size: 15px;
+    color: #5f5e5a;
+    line-height: 1.6;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .step {
+    background: #fff;
+    border: 1px solid #dddbd5;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .step-header:hover { background: #faf9f7; }
+
+  .step-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step-title { flex: 1; }
+  .step-title h3 { font-size: 15px; font-weight: 600; color: #1a1a18; margin-bottom: 4px; }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 20px;
+    display: inline-block;
+    letter-spacing: 0.2px;
+  }
+
+  .tag-critical  { background: #fcebeb; color: #a32d2d; }
+  .tag-required  { background: #e6f1fb; color: #185fa5; }
+  .tag-optional  { background: #f1efe8; color: #5f5e5a; }
+
+  .chevron { font-size: 11px; color: #888780; transition: transform 0.2s; margin-top: 4px; flex-shrink: 0; }
+  .step.open .chevron { transform: rotate(180deg); }
+
+  .step-body { display: none; padding: 0 1.25rem 1.25rem 3.5rem; }
+  .step.open .step-body { display: block; }
+
+  .step-body p { font-size: 14px; color: #5f5e5a; line-height: 1.65; margin-bottom: 10px; }
+
+  .step-body ul { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+  .step-body li {
+    font-size: 14px;
+    color: #5f5e5a;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .step-body li::before { content: "–"; position: absolute; left: 0; color: #b4b2a9; }
+  .step-body li strong { font-weight: 600; color: #2c2c2a; }
+
+  .note {
+    background: #f7f6f3;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13px;
+    color: #5f5e5a;
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+  .note strong { font-weight: 600; color: #2c2c2a; }
+
+  /* step number colors */
+  .c1 .step-num { background: #e6f1fb; color: #185fa5; }
+  .c2 .step-num { background: #eaf3de; color: #3b6d11; }
+  .c3 .step-num { background: #eeedfe; color: #534ab7; }
+  .c4 .step-num { background: #e1f5ee; color: #0f6e56; }
+  .c5 .step-num { background: #faeeda; color: #854f0b; }
+  .c6 .step-num { background: #faeeda; color: #633806; }
+  .c7 .step-num { background: #f1efe8; color: #5f5e5a; }
+
+  .quick-start {
+    margin-top: 1.5rem;
+    background: #fff;
+    border: 1px solid #dddbd5;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .quick-start h2 { font-size: 15px; font-weight: 600; color: #1a1a18; margin-bottom: 14px; }
+
+  .quick-steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .qs { flex: 1; text-align: center; position: relative; }
+  .qs:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #b4b2a9;
+    font-size: 14px;
+  }
+
+  .qs-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f7f6f3;
+    border: 1px solid #dddbd5;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 7px;
+    color: #2c2c2a;
+  }
+
+  .qs-label { font-size: 12px; color: #5f5e5a; line-height: 1.4; }
+
+  .quick-note { font-size: 13px; color: #5f5e5a; margin-top: 14px; line-height: 1.55; }
+
+  .warning {
+    margin-top: 10px;
+    border-left: 3px solid #e24b4a;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    background: #fcebeb;
+  }
+  .warning p { font-size: 13px; color: #a32d2d; line-height: 1.6; }
+  .warning strong { font-weight: 600; color: #791f1f; }
+
+  .footer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #dddbd5;
+    font-size: 13px;
+    color: #888780;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="logo-wrap">
+    <img src="data:image/jpeg;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//9k=" alt="Mustard Seed Agency">
+  </div>
+
+  <div class="header">
+    <h1>Google Ads + HighLevel setup guide</h1>
+    <p>Follow these steps in order before launching your first campaign. Click any step to expand it.</p>
+  </div>
+
+  <div class="steps">
+
+    <div class="step c1 open">
+      <div class="step-header" onclick="toggle(this.parentElement)">
+        <div class="step-num">1</div>
+        <div class="step-title">
+          <h3>Install your Google Tag</h3>
+          <span class="tag tag-critical">Do this first</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="step-body">
+        <p>The Google Tag must be on your site before anything else. Without it, Google can't track page views, capture the click ID that ties ad clicks to conversions, or attribute results back to your campaigns.</p>
+        <ul>
+          <li>In HighLevel, go to <strong>Settings → Tracking Code</strong></li>
+          <li>Paste your gtag.js snippet there, or install via Google Tag Manager</li>
+          <li>Get the tag from <strong>Google Ads → Tools → Data Manager → Google Tag</strong>, or from GA4 → Admin → Data Streams</li>
+        </ul>
+        <div class="note"><strong>Why it matters:</strong> Every other step depends on this being installed correctly. Many people set up workflows and conversions and then wonder why nothing is attributing — it's almost always a missing or broken tag.</div>
+      </div>
+    </div>
+
+    <div class="step c2">
+      <div class="step-header" onclick="toggle(this.parentElement)">
+        <div class="step-num">2</div>
+        <div class="step-title">
+          <h3>Set up conversion actions in Google Ads</h3>
+          <span class="tag tag-required">Required</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="step-body">
+        <p>Tell Google what counts as a successful result from your ads. Start simple — one or two actions is enough to launch.</p>
+        <ul>
+          <li>Go to <strong>Google Ads → Goals → Conversions → New conversion action</strong></li>
+          <li>Choose <strong>Website</strong> as the conversion type</li>
+          <li>Common actions: lead form submitted, appointment booked</li>
+          <li>Tracking method: event-based (button click or form submit) OR thank-you page URL</li>
+        </ul>
+        <div class="note">The thank-you page URL method is the simplest to start with — when someone lands on your /thank-you page, Google counts it as a conversion. Event-based is more precise but requires a bit more setup.</div>
+      </div>
+    </div>
+
+    <div class="step c3">
+      <div class="step-header" onclick="toggle(this.parentElement)">
+        <div class="step-num">3</div>
+        <div class="step-title">
+          <h3>Connect Google Ads to HighLevel</h3>
+          <span class="tag tag-required">Required</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="step-body">
+        <p>This integration lets HighLevel pass conversion data back to Google, which improves campaign optimization over time.</p>
+        <ul>
+          <li>In HighLevel, go to <strong>Settings → Integrations → Google</strong></li>
+          <li>Sign in and connect your Google Ads account</li>
+        </ul>
+        <div class="note">Make sure you're connecting the same Google account that owns your Google Ads account.</div>
+      </div>
+    </div>
+
+    <div class="step c4">
+      <div class="step-header" onclick="toggle(this.parentElement)">
+        <div class="step-num">4</div>
+        <div class="step-title">
+          <h3>Build your funnel and forms</h3>
+          <span class="tag tag-required">Required</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="step-body">
+        <p>Your landing page is where the ad sends traffic. It needs to be purpose-built — not your homepage.</p>
+        <ul>
+          <li>Create a dedicated funnel or landing page in HighLevel</li>
+          <li>Add a lead form and, if applicable, a calendar for booking</li>
+          <li>Make sure form submission creates a contact in your CRM</li>
+          <li>Form should trigger a workflow (see step 5)</li>
+          <li>Redirect after form submit should go to a thank-you or booking page</li>
+        </ul>
+        <div class="note"><strong>Core flow:</strong> Ad click → landing page → lead form → thank-you/booking page. Keep it simple — one offer, one action.</div>
+      </div>
+    </div>
+
+    <div class="step c5">
+      <div class="step-header" onclick="toggle(this.parentElement)">
+        <div class="step-num">5</div>
+        <div class="step-title">
+          <h3>Create your follow-up workflows</h3>
+          <span class="tag tag-required">Required</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="step-body">
+        <p>This is where HighLevel earns its keep. The moment someone submits a form, your automation takes over so no lead goes cold.</p>
+        <ul>
+          <li>Trigger: Form submitted or Appointment booked</li>
+          <li>Actions: Send SMS and/or email follow-up, assign to a team member, move to the right pipeline stage</li>
+          <li>Add the <strong>"Add to Google Ads"</strong> action — this sends conversion data back to Google automatically</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step c6">
+      <div class="step-header" onclick="toggle(this.parentElement)">
+        <div class="step-num">6</div>
+        <div class="step-title">
+          <h3>Add offline conversion signals</h3>
+          <span class="tag tag-optional">Optional — but powerful</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="step-body">
+        <p>Once you have real data coming in, you can send higher-quality signals back to Google — telling it not just that someone filled out a form, but that they actually showed up or became a paying customer.</p>
+        <ul>
+          <li><strong>Qualified lead</strong> — triggered when a lead meets your criteria</li>
+          <li><strong>Showed up</strong> — triggered when an appointment is attended</li>
+          <li><strong>Closed deal</strong> — triggered when someone becomes a client</li>
+        </ul>
+        <div class="note">These signals help Google's algorithm learn which clicks produce real revenue — not just form fills — which significantly improves ad targeting over time. Worth setting up once you're past launch.</div>
+      </div>
+    </div>
+
+    <div class="step c7">
+      <div class="step-header" onclick="toggle(this.parentElement)">
+        <div class="step-num">7</div>
+        <div class="step-title">
+          <h3>Set up call tracking</h3>
+          <span class="tag tag-optional">Optional</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="step-body">
+        <p>If your business gets phone calls as leads, track those as conversions too.</p>
+        <ul>
+          <li>Buy a tracking number inside HighLevel</li>
+          <li>Display that number on your landing page instead of your direct line</li>
+          <li>Set up that number as a conversion event in Google Ads</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step c1">
+      <div class="step-header" onclick="toggle(this.parentElement)">
+        <div class="step-num">8</div>
+        <div class="step-title">
+          <h3>Test everything before you go live</h3>
+          <span class="tag tag-critical">Don't skip this</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="step-body">
+        <p>A few minutes of testing saves a lot of wasted ad spend. Run through the full flow yourself before turning campaigns on.</p>
+        <ul>
+          <li>Submit a test form — does a contact get created?</li>
+          <li>Does the workflow fire and send follow-ups?</li>
+          <li>Does the conversion show up in Google Ads?</li>
+          <li>Does the booking page load and work correctly?</li>
+          <li>Are all URLs on your landing page correct and final?</li>
+        </ul>
+        <div class="note">Use the Google Tag Assistant browser extension to verify your Google Tag is firing correctly on the page before launch.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="quick-start">
+    <h2>Just want to get live fast? Start here.</h2>
+    <div class="quick-steps">
+      <div class="qs"><div class="qs-num">1</div><div class="qs-label">Install<br>Google Tag</div></div>
+      <div class="qs"><div class="qs-num">2</div><div class="qs-label">Create 1<br>conversion</div></div>
+      <div class="qs"><div class="qs-num">3</div><div class="qs-label">Build funnel<br>+ form</div></div>
+      <div class="qs"><div class="qs-num">4</div><div class="qs-label">Launch<br>ads</div></div>
+    </div>
+    <p class="quick-note">Steps 6 and 7 can wait. Get your core setup working first, then layer in the advanced stuff once you have live data to work with.</p>
+  </div>
+
+  <div class="warning">
+    <p><strong>Most common mistake:</strong> People complete workflows and set up conversions — but forget the Google Tag. Without the tag on your site, Google can't attribute anything. Install the tag first, verify it's firing, then build everything else on top of it.</p>
+  </div>
+
+  <div class="footer">
+    Prepared by The Mustard Seed Agency &nbsp;·&nbsp; themustardseedagency.com
+  </div>
+
+</div>
+
+<script>
+function toggle(el) { el.classList.toggle('open'); }
+</script>
+</body>
+</html>
